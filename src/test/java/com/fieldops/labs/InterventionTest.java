@@ -37,5 +37,21 @@ public class InterventionTest {
         assertEquals("COMPLETED", intervention.getStatus());
 
     }
-    
+
+    @Test
+    void shouldNotStartInterventionWithStatusCompleted() {
+        Intervention intervention = new Intervention();
+
+        intervention.start();
+        assertEquals("IN_PROGRESS", intervention.getStatus());
+
+        intervention.complete();
+        assertEquals("COMPLETED", intervention.getStatus());
+
+        assertThrows(IllegalStateException.class, () -> {
+            intervention.start();
+        });
+        assertEquals("COMPLETED", intervention.getStatus());
+    }
+
 }
