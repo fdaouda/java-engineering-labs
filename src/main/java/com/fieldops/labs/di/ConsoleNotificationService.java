@@ -1,5 +1,8 @@
 package com.fieldops.labs.di;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class ConsoleNotificationService implements NotificationService {
 
     @Override
